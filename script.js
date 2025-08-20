@@ -1,6 +1,17 @@
-// 🔹 Real-time Update
-document.querySelectorAll("#resumeForm input, #resumeForm textarea")
-  .forEach(el => el.addEventListener("input", updatePreview));
+function attachListeners() {
+  document.querySelectorAll("#resumeForm input, #resumeForm textarea")
+    .forEach(el => {
+      el.removeEventListener("input", handleInput);
+      el.addEventListener("input", handleInput);
+    });
+}
+
+function handleInput() {
+  updatePreview();
+  updateProgress();
+}
+
+attachListeners();
 
 function updatePreview() {
   document.getElementById("pName").innerText = document.getElementById("name").value;
@@ -8,16 +19,19 @@ function updatePreview() {
   document.getElementById("pPhone").innerText = document.getElementById("phone").value;
   document.getElementById("pSummary").innerText = document.getElementById("summary").value;
   document.getElementById("pSkills").innerText = document.getElementById("skills").value;
+  updateEducation();
+  updateExperience();
 }
-
 
 function addEducation() {
   let eduDiv = document.createElement("div");
-  eduDiv.classList.add("animate__animated", "animate__fadeInLeft"); // animation
-  eduDiv.innerHTML = `<input type="text" placeholder="Degree, School, Year" 
-                       oninput="updateEducation()">`;
+  eduDiv.classList.add("animate__animated", "animate__fadeInLeft");
+  eduDiv.innerHTML = `<input type="text" placeholder="Degree, School, Year">`;
   document.getElementById("educationSection").appendChild(eduDiv);
+  attachListeners();
+  updateProgress();
 }
+
 function updateEducation() {
   let list = document.getElementById("pEducation");
   list.innerHTML = "";
@@ -32,11 +46,13 @@ function updateEducation() {
 
 function addExperience() {
   let expDiv = document.createElement("div");
-  expDiv.classList.add("animate__animated", "animate__fadeInRight"); // animation
-  expDiv.innerHTML = `<input type="text" placeholder="Job Title, Company, Year" 
-                       oninput="updateExperience()">`;
+  expDiv.classList.add("animate__animated", "animate__fadeInRight");
+  expDiv.innerHTML = `<input type="text" placeholder="Job Title, Company, Year">`;
   document.getElementById("experienceSection").appendChild(expDiv);
+  attachListeners();
+  updateProgress();
 }
+
 function updateExperience() {
   let list = document.getElementById("pExperience");
   list.innerHTML = "";
@@ -48,6 +64,7 @@ function updateExperience() {
     }
   });
 }
+
 function updateProgress() {
   let inputs = document.querySelectorAll("#resumeForm input, #resumeForm textarea");
   let filled = 0;
@@ -65,9 +82,11 @@ function clearForm() {
   document.getElementById("resumeForm").reset();
   document.getElementById("educationSection").innerHTML = "";
   document.getElementById("experienceSection").innerHTML = "";
-  document.getElementById("resumePreview").innerHTML = "<p>Preview cleared!</p>";
+  updatePreview();
+  updateEducation();
+  updateExperience();
+  updateProgress();
 }
-
 
 function downloadPDF() {
   const element = document.getElementById("resumePreview");

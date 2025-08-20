@@ -1,45 +1,44 @@
-body{
+body {
   font-family: Arial, Helvetica, sans-serif;
   margin:0;
   padding:0;
   background-color: #f4f6f9;
 }
-.container{
+.container {
   display: flex;
   flex-wrap: wrap;
   padding: 20px;
 }
-.form-section,.preview-section{
- flex:1;
- min-width: 300px;
- padding: 20px;
- margin: 10px;
- background:#fff;
- border-radius: 10px;
- box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
- transition: transfrom 0.3s;
-
+.form-section, .preview-section {
+  flex:1;
+  min-width: 300px;
+  padding: 20px;
+  margin: 10px;
+  background:#fff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
 }
-.form-section:hover,.preview-section:hover{
+.form-section:hover, .preview-section:hover {
   transform:scale(1.02)
 }
-input,textarea,button{
+input, textarea, button {
   width: 100%;
   padding:10px;
-  margin:15px 0px 15px;
+  margin:15px 0px;
   border:1px solid #ddd;
   border-radius: 5px;
 }
-button{
+button {
   background: #4CAF50;
   color: white;
   border: none;
   cursor: pointer;
 }
-button:hover{
+button:hover {
   background-color: #45a049;
 }
-h2,h3{
+h2, h3 {
   color:#333;
 }
 /* Progress Bar */
@@ -51,7 +50,6 @@ h2,h3{
   position: relative;
   height: 20px;
 }
-
 #progressBar {
   width: 0%;
   height: 100%;
@@ -59,7 +57,6 @@ h2,h3{
   border-radius: 20px;
   transition: width 0.3s ease-in-out;
 }
-
 #progressText {
   position: absolute;
   top: 50%;
@@ -69,9 +66,8 @@ h2,h3{
   font-weight: bold;
   color: white;
 }
-
 @media(max-width:768px) {
-  .container{
+  .container {
     flex-direction: column;
   }
 }
